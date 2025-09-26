@@ -1,0 +1,100 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: ac-dev-racine-whoami
+  namespace: dev
+stringData:
+  ca.crt: |
+    -----BEGIN CERTIFICATE-----
+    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
+    r1AWxIKYD/TYo0tGhtqbnWssp1ex3tk=
+    -----END CERTIFICATE-----
+---
+apiVersion: traefik.io/v1alpha1
+kind: TLSOption
+metadata:
+  name: tlsoptions-whoami
+  namespace: dev
+spec:
+  clientAuth:
+    clientAuthType: VerifyClientCertIfGiven
+    secretNames:
+      - ac-dev-racine-whoami
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: tlsclient-whoami
+  namespace: dev
+spec:
+  passTLSClientCert:
+    pem: true
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: strip-tls-headers-whoami
+  namespace: dev
+spec:
+  headers:
+    customRequestHeaders:
+      X-Forwarded-Tls-Client-Cert: ""
+
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: whoami
+  namespace: dev
+  annotations:
+    spec.ingressClassName: traefik
+spec:
+  tls:
+    - hosts:
+      - test4.neogiciel.net
+      secretName: hello-app-tls
+  rules:
+    - host: test4.neogiciel.net
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: whoami
+                port:
+                  number: 80
+

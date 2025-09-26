@@ -1,0 +1,252 @@
+  apiVersion: traefik.containo.us/v1alpha1
+  kind: Middleware
+  metadata:
+    name: myhost-passtls-info
+    namespace: test
+  spec:
+    passTLSClientCert:
+      info:
+        notAfter: true
+        notBefore: true
+        sans: true
+        subject:
+          country: false
+          province: false
+          locality: false
+          organization: false
+          commonName: true
+          serialNumber: true
+          domainComponent: false
+        issuer:
+          country: false
+          province: false
+          locality: false
+          organization: false
+          commonName: true
+          serialNumber: true
+          domainComponent: false
+
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: ac-dev-racine-test
+  namespace: test
+stringData:
+  ca.crt: |
+    -----BEGIN CERTIFICATE-----
+    MIIGBzCCA++gAwIBAgIUJaW2ueSHdbhNtypwtcST7m7FVpQwDQYJKoZIhvcNAQEL
+    BQAwgZIxCzAJBgNVBAYTAmZyMRAwDgYDVQQIDAdnaXJvbmRlMREwDwYDVQQHDAhi
+    b3JkZWF1eDESMBAGA1UECgwJbmVvZ2ljaWVsMRIwEAYDVQQLDAluZW9naWNpZWwx
+    EjAQBgNVBAMMCWxvY2FsaG9zdDEiMCAGCSqGSIb3DQEJARYTYWRtaW5AbmVvZ2lj
+    aWVsLmNvbTAeFw0yNTA5MTkyMTAwMjNaFw0yODA5MTgyMTAwMjNaMIGSMQswCQYD
+    VQQGEwJmcjEQMA4GA1UECAwHZ2lyb25kZTERMA8GA1UEBwwIYm9yZGVhdXgxEjAQ
+    BgNVBAoMCW5lb2dpY2llbDESMBAGA1UECwwJbmVvZ2ljaWVsMRIwEAYDVQQDDAls
+    b2NhbGhvc3QxIjAgBgkqhkiG9w0BCQEWE2FkbWluQG5lb2dpY2llbC5jb20wggIi
+    MA0GCSqGSIb3DQEBAQUAA4ICDwAwggIKAoICAQCnQDFhD2cwpAirChFn4hoGCB2R
+    g4ZCc/gP+qNs0OHzp3tXceQjFGtoIhGHu6rfQ5hmokUn3JQO5ZU234PMxaLbpi6N
+    3IBrPucnWBs3UgdxIRONnQ9ahCcCS1zu4JWI9RfF7bYAY4ZB87IIg5A+nxLiqo/p
+    H4nQTF/a42IAuKCZ06nJ4Si/dlasflhuy1f8TZn0sjIXWbhDZyMzp1QQYDJNJ0M4
+    vVpXEdBBfexJGEfrpEbDdxb15cWhuyoH2mC8UY7F1gTjO6HZbH9DwYzHA9Pvxk6d
+    GLv4vSVXqJjft2mCM+zfgujG3lXzURIfSHl0vkmJ/6j5nMlR1iQf9kmyzGeg5P57
+    Ta5FZq5Glzc+yUV5Kf7taxesTytnj57cfBhYnxyvmZfFOlM1rXX4cnqISyc2EN1y
+    r4HGF2TuBq1GjUpkaoyvgUPY6VcHBo0vYMvr08ioG5UesPP964XXRTbALDNUDfCk
+    m+Am1+CoDimQydRrmCUSv8iIgFu/9lE4G2/xLCedgldNFicVGbOPpINeKiCutYsA
+    vPW55gt+mJkYkAaD6fgXw5FREvDRZWB+wVnC9qjd+8P076BC+WfT/DtPcdUSa6qh
+    R1cZrEc8+Vug96UydD/u3o6C/RsxrhNFHRr48eG7vDxGSs45vhqm4fQ3Kn8mfYL1
+    e2z4kJ5D/5JWPsJvswIDAQABo1MwUTAdBgNVHQ4EFgQU6/U9iKyviMAHcsnliJCW
+    76pI6Z0wHwYDVR0jBBgwFoAU6/U9iKyviMAHcsnliJCW76pI6Z0wDwYDVR0TAQH/
+    BAUwAwEB/zANBgkqhkiG9w0BAQsFAAOCAgEAT1KZ3LRv3G7vi4jhR//w6rFM5LHz
+    sf1fgMb7cMDLs5jmUU7GC2y3XJQ6dFra0q2tqkCxfy5gtBfBugRWB+zh+fvW7kWv
+    P6NFZNje3uV70cgMxmfg0XO//8ddmAAJZmJp0VlK9JhD98Wu37UINaUc3Z4Htlgx
+    6mm84Kqq5BtiXtbljYPKI9h5STPBWBBVEaSSvOLuqZWKZBM2MfRwFMf/cAGO2Ctl
+    stmmWYML0HNP2dS5wdFjcj1r0WkMqoUcbq0O/8m5pUcjSTR0ltfDN3YRrMQwfxXl
+    lSFQpumyN36xrOxd/ugoCsSnzzpYcqwTdgvRtghcMdi1xgmJUqQBA2nWD8R48fc6
+    /CYKCEDXGsJlg2jUzVyFvatGVarMIfe8WwTzhgwo6FhWeHermNaWnimyMIIKrykU
+    jqsoeWIsx493I+aUxWItx46cOV+D8+2NuEeFxwcMM4QkOJ147v0+/IcEop6g2BKq
+    FfbhmWQgVEG8v32kCf55m3d3demhmzloSur2HVWEUV5jH7gJQkbo9bqZAzYy6sNH
+    0/Ff3NQhKi0coAclnO8ivgmxIFtFAIqbkLB+U4s3wRb1Apm+txMWcX12TY9/d4TY
+    Tj7T8zSfTgtUSpJdOeSAuS5MxWUG1TSZRk2FtM37W+1uHLJguGZgYk9RfepZ5YAN
+    oZ8wgqaQmCGju1k=
+    -----END CERTIFICATE-----
+
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: ac-local-racine-test
+  namespace: test
+stringData:
+  ca.crt: |
+    -----BEGIN CERTIFICATE-----
+    MIIEETCCAvmgAwIBAgIUYeoPHE0MFwPXkMr13t/jOrJJ0zEwDQYJKoZIhvcNAQEL
+    BQAwgZcxCzAJBgNVBAYTAmZyMRAwDgYDVQQIDAdnaXJvbmRlMREwDwYDVQQHDAhi
+    b3JkZWF1eDESMBAGA1UECgwJbmVvZ2ljaWVsMRIwEAYDVQQLDAluZW9naWNpZWwx
+    EjAQBgNVBAMMCWxvY2FsaG9zdDEnMCUGCSqGSIb3DQEJARYYbG9hY2FsaG9zdEBu
+    ZW9naWNpZWwuY29tMB4XDTI1MDkxMzE3Mjk1NVoXDTI2MDkxMzE3Mjk1NVowgZcx
+    CzAJBgNVBAYTAmZyMRAwDgYDVQQIDAdnaXJvbmRlMREwDwYDVQQHDAhib3JkZWF1
+    eDESMBAGA1UECgwJbmVvZ2ljaWVsMRIwEAYDVQQLDAluZW9naWNpZWwxEjAQBgNV
+    BAMMCWxvY2FsaG9zdDEnMCUGCSqGSIb3DQEJARYYbG9hY2FsaG9zdEBuZW9naWNp
+    ZWwuY29tMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAv+denlHDMRyu
+    2KpoRXtlx3r4fnN2hJ3R/ZWfdx2FszuGvlaYTM7hPvGTDKl+ZOYAthnNaLxRvRQ/
+    3aj2WRu3kvPYAGVEDBAnEtnwcAUTye4RcCKh3oWST7K8FA5uTTYtcKcjv1AJFztN
+    dY5EI4+qnutliuCdjbwrSL2Gt+HFhaFQi4f+VTcyyOKMJ3Fa1DeApZngeL+qjIN9
+    Q7PYHvWYLNaJ6PvwQlLzrBya8h9Lq24u6h4upimU19hi8oVB/4MTIzCsXTepJVvk
+    7kprhzwWupLxuORFjZf1Icuhxl71//ogC8sLj89ZFoLc4wPI/NupjCZ6GlPFM3on
+    tLRT3PSRjwIDAQABo1MwUTAdBgNVHQ4EFgQUKdVceGXCaTIdIOjFugythEYZE0Uw
+    HwYDVR0jBBgwFoAUKdVceGXCaTIdIOjFugythEYZE0UwDwYDVR0TAQH/BAUwAwEB
+    /zANBgkqhkiG9w0BAQsFAAOCAQEAPhiL/Bt90J+e0WjOCleTp7ARogi/azhmS7rJ
+    Tk09d08j5zWzOcJOpE5vBvJriBbLEEIqp1fX0e9RZt8CyiWu/EpMKGb0z0zN9IjK
+    jeaGqqtXABggH0QrDBkMfpDYxyGnz+wRKzAm5cw88yaUhKeovafKQrkrNjlp2GKJ
+    taf7cRxb11d/iuIApbRx1FHuU/v0NM8pdbyCLjIARrvk94a073JUvQKsrkOm8AK3
+    5R3Vggp5v78Jx1nhergey3/N8kPvulY3PtOD4mtvidngiGNo2X1UMFwRQ8Mi2dIu
+    b6DGGvhyGzzG3HE/7dUIjjGGFTis0xMpH0BkXyQdSf1+0Sd2wg==
+    -----END CERTIFICATE-----
+
+---
+apiVersion: apps/v1
+kind: Deployment # Kubernetes resource kind we are creating
+metadata:
+  name: spring-mtls-simple
+  namespace: test
+spec:
+  selector:
+    matchLabels:
+      app: spring-mtls-simple
+  replicas: 1
+#  minReadySeconds: 20
+#  strategy:
+#    type: RollingUpdate
+#    rollingUpdate:
+#     maxUnavailable: 25%
+#     maxSurge: 1
+  template:
+    metadata:
+      labels:
+        app: spring-mtls-simple
+    spec:
+      containers:
+        - name: spring-mtls-simple
+          image: neogicel/spring-mtls-simple:1.13
+# Image that will be used to containers in the cluster
+          imagePullPolicy: Always
+          ports:
+            - name: web
+              containerPort: 8080
+            
+
+---
+apiVersion: v1 # Kubernetes API version
+kind: Service # Kubernetes resource kind we are creating
+metadata: # Metadata of the resource kind we are creating
+  name: spring-mtls-simple
+  namespace: test
+spec:
+  ports:
+    - protocol: TCP
+      name: web
+      port: 8080
+  selector:
+    app: spring-mtls-simple
+  #type: LoadBalancer
+  type: NodePort
+
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: ingress-stripprefix
+  namespace: test
+spec:
+  stripPrefix:
+    prefixes:
+      - /test
+      - /toto
+
+    
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: spring-mtls-simple
+  namespace: test
+
+spec:
+  entryPoints:
+    - web
+    - websecure
+  routes:
+  - kind: Rule
+    # Rule on the Host
+    match: Host(`test4.neogiciel.net`)
+    middlewares:
+      - name: forward-tls-client-cert-test
+      - name: tlsclient-test
+    priority: 10
+    services:
+    # Target a Kubernetes Support
+    - kind: Service
+      name: spring-mtls-simple
+      namespace: test
+      # Customize the connection between Traefik and the backend
+      passHostHeader: true
+      port: 8080
+      responseForwarding:
+        flushInterval: 1ms
+      scheme: http
+      sticky:
+        cookie:
+          httpOnly: true
+          name: cookie
+          secure: true
+      strategy: RoundRobin
+      weight: 10
+  tls :
+    secretName : test4-tls
+    options:
+      name: tlsoptions-test
+      namespace: test
+    domains :
+    - main : test4.neogiciel.net
+
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: forward-tls-client-cert-test
+  namespace: test
+spec:
+  headers:
+    customRequestHeaders:
+      X-Forwarded-Tls-Client-Cert: ""
+
+---
+apiVersion: traefik.io/v1alpha1
+kind: TLSOption
+metadata:
+  name: tlsoptions-test
+  namespace: test
+spec:
+  clientAuth:
+    clientAuthType: VerifyClientCertIfGiven
+    #clientAuthType: NoClientCert
+    #clientAuthType: RequireAnyClientCert
+    #clientAuthType: RequestClientCert
+    
+    #Si j'enleve le nom du certificat
+    #tout les certificats passent
+    secretNames:
+      #- ac-dev-racine-test
+      #- test8-tls
+      #- client-localhost-tls
+      - ac-local-racine-test
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: tlsclient-test
+  namespace: test
+spec:
+  passTLSClientCert:
+    pem: true
+

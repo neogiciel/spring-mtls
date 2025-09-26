@@ -1,0 +1,151 @@
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: test-passtlsclientcert
+  namespace: test
+spec:
+  passTLSClientCert:
+    pem: true
+
+#kind: Middleware
+#apiVersion: traefik.containo.us/v1alpha1
+#metadata:
+#  name: passtlscert
+#  namespace: test
+#spec:
+#  passTLSClientCert: #add to the <<X-Forwarded-Tls-Client-Cert-Info>> header:
+#    pem: true
+ #   info:
+      #notafter: true
+      #notbefore: true
+  #    sans: false
+  #    subject:
+  #      country: false
+  #      province: false
+  #      locality: false
+        #commonname: true
+        #serialnumber: false
+        #domaincomponent: false
+  #    issuer:
+  #      country: false
+  #      province: false
+  #      locality: false
+  #      organization: false
+        #commonname: false
+        #serialnumber: false
+        #domaincomponent: false   
+
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: test-header
+  namespace: test
+spec:
+  headers:
+   customRequestHeaders:
+      X-test-header: "test"
+      X-Custom-Request-Header: "" # Removes
+   customResponseHeaders:
+      X-Custom-Response-Header: "value"
+
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: TLSOption
+metadata:
+  name: authtlsoption
+  namespace: test
+spec:
+  clientAuth:
+    clientAuthType: RequireAndVerifyClientCert
+
+#---
+#apiVersion: traefik.containo.us/v1alpha1
+#kind: TLSOption
+#metadata:
+#  name: requestclientcert
+#  namespace: test
+#spec:
+#  clientAuth:
+#    clientAuthType: RequestClientCert
+#---
+#apiVersion: traefik.containo.us/v1alpha1
+#kind: ServersTransport
+#metadata:
+#  name: insecure-servertransport
+#  namespace: test
+#spec:
+#  insecureSkipVerify: true
+
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: ingress-stripprefix
+  namespace: test
+spec:
+  stripPrefix:
+    prefixes:
+      - /test
+      - /toto
+#---
+#apiVersion: traefik.containo.us/v1alpha1
+#kind: Middleware
+#metadata:
+#  name: passtlsclientcert
+#  namespace: test
+#spec:
+#  passTLSClientCert:
+#    pem: true
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: spring-mtls-simple
+  namespace: test
+spec:
+  entryPoints:
+    - websecure
+    - web
+  routes:
+  - match: Host(`test4.neogiciel.net`) && PathPrefix(`/`)
+    kind: Rule
+    services:
+        - name: spring-mtls-simple
+          port: 8080
+          scheme: http
+          passHostHeader: true
+          #scheme: http
+          #serversTransport: insecure-servertransport
+          
+    middlewares:
+        - name: test-header
+        - name: test-passtlsclientcert
+        
+  - match: Host(`test4.neogiciel.net`)
+    kind: Rule
+    services:
+        - name: spring-mtls-simple
+          port: 8080
+          scheme: http
+          passHostHeader: true
+    middlewares:
+        - name: test-header
+        - name: test-passtlsclientcert
+        
+  tls :
+    secretName : test4-tls
+    domains :
+    - main : test4.neogiciel.net
+    
+    #passthrough: true
+
+  #tls:
+  #  passthrough: true
+  #tls:
+  #  options:
+  #    name: authtlsoption
+  #    namespace: test
+  #  secretName: test4-tls
+
+

@@ -1,0 +1,7 @@
+https://maxanuj.medium.com/how-to-configure-ingress-tls-ssl-certificates-in-kubernetes-cedafb29dd48
+
+kubectl create -n dev
+kubectl apply -f hello-app.yaml
+
+#kubectl create secret tls hello-app-tls  --namespace dev --key server.key --cert server.crt
+kubectl create secret tls hello-app-tls  --namespace dev --key ../zerossl/ssl/private.key --cert ../zerossl/ssl/certificate.crt

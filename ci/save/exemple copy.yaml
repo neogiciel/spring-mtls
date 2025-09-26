@@ -1,0 +1,119 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: ac-dev-racine-whoami
+stringData:
+  ca.crt: |
+    -----BEGIN CERTIFICATE-----
+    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
+    -----END CERTIFICATE-----
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: whoami
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: whoami
+  template:
+    metadata:
+      labels:
+        app: whoami
+    spec:
+      containers:
+      - name: whoami
+        image: containous/whoami
+        ports:
+        - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: whoami
+spec:
+  selector:
+    app: whoami
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80
+  type: LoadBalancer
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: whoami
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - match: Host(`whoami.z6-preprod.k8s.pole-emploi.intra`) && PathPrefix(`/`)
+      kind: Rule
+      services:
+        - name: whoami
+          port: 80
+      middlewares:
+        - name: strip-tls-headers-whoami
+        - name: tlsclient-dd043-gateway
+  tls:
+    secretName: dd043-gateway-tls
+    options:
+      name: tlsoptions-dd043-gateway
+---
+apiVersion: traefik.io/v1alpha1
+kind: TLSOption
+metadata:
+  name: tlsoptions-whoami
+spec:
+  clientAuth:
+    clientAuthType: VerifyClientCertIfGiven
+    secretNames:
+      - ac-dev-racine-whoami
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: tlsclient-whoami
+spec:
+  passTLSClientCert:
+    pem: true
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: strip-tls-headers-whoami
+spec:
+  headers:
+    customRequestHeaders:
+      X-Forwarded-Tls-Client-Cert: ""

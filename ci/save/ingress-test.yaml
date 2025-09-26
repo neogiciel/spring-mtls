@@ -1,0 +1,43 @@
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: ingress-stripprefix
+  namespace: test
+spec:
+  stripPrefix:
+    prefixes:
+      - /toto
+
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: spring-mtls-simple
+  namespace: test
+  annotations:
+    spec.ingressClassName: traefik
+    traefik.ingress.kubernetes.io/router.middlewares: ingress-stripprefix@kubernetescrd
+
+    #kubernetes.io/tls-acme: "true"
+    #service.beta.kubernetes.io/aws-load-balancer-backend-protocol: http
+    #service.beta.kubernetes.io/aws-load-balancer-ssl-cert: arn:aws:acm:xxxx
+    #service.beta.kubernetes.io/aws-load-balancer-ssl-ports: https
+    #traefik.ingress.kubernetes.io/router.entrypoints: web
+    #cert-manager.io/cluster-issuer: zerossl-clusterissuer
+spec:
+  tls:
+    - hosts:
+      - test4.neogiciel.net
+      #secretName: hello-app-tls
+      secretName: test4-tls
+  rules:
+    - host: test4.neogiciel.net
+      http:
+        paths:
+          - path: /toto
+            pathType: Prefix
+            backend:
+              service:
+                name: spring-mtls-simple
+                port:
+                  number: 8080
